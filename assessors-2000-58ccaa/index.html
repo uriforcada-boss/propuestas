@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Assessors 2000 · Automatizar el trabajo repetitivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dark:#2a2318;
+    --dark2:#3a3122;
+    --acc:#b8873a;
+    --acc-soft:#ddb26a;
+    --paper:#ffffff;
+    --paper2:#faf7f1;
+    --line:#ece4d6;
+    --line-dark:rgba(255,255,255,.12);
+    --ink:#2a2318;
+    --mut:#57606a;
+    --mut2:#8b949e;
+    --good:#1a9c52;
+    --bad:#c0392b;
+    --r:14px;
+    --maxw:1060px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  section{padding:78px 0}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.16;letter-spacing:-.015em;font-weight:600}
+  .eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--acc);margin-bottom:16px;display:flex;align-items:center;gap:11px;font-family:'Inter',sans-serif}
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--acc)}
+  .btn{display:inline-flex;align-items:center;gap:9px;background:var(--acc);color:#fff;font-weight:600;font-size:15px;padding:13px 25px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;transition:filter .18s,transform .15s,box-shadow .15s;box-shadow:0 6px 20px rgba(184,135,58,.32);font-family:'Inter',sans-serif}
+  .btn:hover{filter:brightness(.92);transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+  .btn.ghost:hover{border-color:var(--acc);color:var(--acc);filter:none}
+  .btn.onDark.ghost{color:#fff;border-color:var(--line-dark)}
+  .btn.onDark.ghost:hover{border-color:var(--acc-soft);color:var(--acc-soft)}
+
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(42,35,24,.93);border-bottom:1px solid rgba(184,135,58,.25)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:13px;padding-bottom:13px}
+  .brand{font-family:'Fraunces',Georgia,serif;font-size:17px;font-weight:600;color:#fff}
+  .brand small{display:block;font-family:'Inter',sans-serif;font-size:10.5px;font-weight:500;color:var(--acc-soft);letter-spacing:.07em;text-transform:uppercase}
+  nav .links{display:flex;gap:24px;font-size:13.5px;font-weight:500}
+  nav .links a{color:rgba(255,255,255,.72);text-decoration:none;transition:color .15s}
+  nav .links a:hover{color:var(--acc-soft)}
+  @media(max-width:820px){nav .links{display:none}}
+
+  .hero{position:relative;padding:92px 0 84px;overflow:hidden;background:var(--dark);color:#fff}
+  .hero::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(760px 380px at 80% -12%, rgba(184,135,58,.20), transparent 62%),radial-gradient(560px 430px at 3% 112%, rgba(184,135,58,.09), transparent 62%)}
+  .hero .wrap{position:relative;z-index:1}
+  .hero h1{font-size:clamp(33px,5vw,55px);max-width:19ch;color:#fff}
+  .hero h1 em{font-style:italic;color:var(--acc-soft)}
+  .hero p.lead{font-size:clamp(16px,2vw,19px);color:rgba(255,255,255,.72);max-width:58ch;margin-top:22px}
+  .hero .cta{display:flex;gap:13px;margin-top:34px;flex-wrap:wrap}
+  .stackline{margin-top:40px;display:flex;align-items:center;gap:11px;flex-wrap:wrap;color:rgba(255,255,255,.42);font-size:12.5px}
+  .chip{border:1px solid var(--line-dark);border-radius:999px;padding:6px 13px;font-weight:500;color:rgba(255,255,255,.8);font-size:12px;background:rgba(255,255,255,.04)}
+
+  #porque{background:var(--paper2)}
+  .lead-block{max-width:63ch}
+  .lead-block h2{font-size:clamp(26px,3.5vw,37px)}
+  .lead-block p{color:var(--mut);margin-top:17px;font-size:16.5px}
+  .sig{margin-top:26px;display:flex;align-items:center;gap:13px;font-size:14px;color:var(--mut)}
+  .sig .av{width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;font-family:'Inter',sans-serif;flex:none}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:19px;margin-top:42px}
+  @media(max-width:860px){.grid3{grid-template-columns:1fr}}
+  .pain{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;box-shadow:0 3px 14px rgba(20,24,31,.05);border-top:3px solid var(--acc)}
+  .pain .tag{font-size:11px;font-weight:700;color:var(--acc);letter-spacing:.1em;text-transform:uppercase}
+  .pain h3{font-size:19.5px;margin:11px 0 9px}
+  .pain p{color:var(--mut);font-size:14.5px}
+  .pain .quote{margin-top:15px;padding-top:15px;border-top:1px dashed var(--line);font-size:13px;color:var(--mut2);font-style:italic}
+
+  .sol{border-top:1px solid var(--line)}
+  .sol-head{display:flex;align-items:flex-start;gap:19px;margin-bottom:6px}
+  .sol-num{font-family:'Fraunces',Georgia,serif;font-size:16px;font-weight:600;color:var(--acc);border:1px solid var(--acc);border-radius:10px;min-width:50px;height:50px;display:grid;place-items:center;background:rgba(184,135,58,.08)}
+  .sol h2{font-size:clamp(23px,3.1vw,32px)}
+  .sol .sub{color:var(--mut);font-size:15.5px;margin-top:10px;max-width:64ch}
+  .demo-note{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--acc);background:rgba(184,135,58,.08);border:1px solid rgba(184,135,58,.32);padding:5px 13px;border-radius:999px;margin-top:15px;font-weight:600}
+  .demo-note::before{content:"●";font-size:9px;color:var(--good)}
+
+  .demo-shell{margin-top:32px;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(20,24,31,.09);background:var(--paper)}
+  .demo-bar{background:var(--dark);padding:11px 16px;display:flex;align-items:center;gap:8px}
+  .demo-bar .dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22)}
+  .demo-bar .ttl{margin-left:10px;font-size:12.5px;color:rgba(255,255,255,.6);font-weight:500}
+  .demo-body{padding:26px 24px}
+  .subtle{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mut2);margin-bottom:13px}
+
+  .filecard{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--paper2);max-width:540px}
+  .env-row{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:8px;background:var(--paper2);border:1px solid var(--line);font-size:13.5px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+  .env-row.in{opacity:1;transform:none}
+  .env-row .nm{flex:1;min-width:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .env-row .st{font-size:12.5px;font-weight:600;color:var(--good);white-space:nowrap}
+  .env-row.err{background:rgba(192,57,43,.05);border-color:rgba(192,57,43,.3)}
+  .env-row.err .st{color:var(--bad)}
+
+  .panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media(max-width:820px){.panel-grid{grid-template-columns:1fr}}
+  .client-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid var(--line);font-size:14px}
+  .client-row .name{font-weight:500}
+  .status{font-size:12.5px;font-weight:600;white-space:nowrap}
+  .s-ok{color:var(--good)}
+  .s-wait{color:#c9902a}
+  .miniform{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .miniform label{display:block;font-size:12.5px;font-weight:600;color:var(--mut);margin:14px 0 5px}
+  .miniform input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:14px;background:var(--paper);color:var(--ink);outline:none}
+  .miniform input:focus{border-color:var(--acc)}
+  .formok{display:none;margin-top:13px;font-size:13px;color:var(--good);font-weight:600}
+
+  .chat{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:18px;max-height:390px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+  .msg{max-width:82%;padding:12px 15px;border-radius:13px;font-size:14.5px;line-height:1.62;white-space:pre-line}
+  .msg.bot{background:var(--paper);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+  .msg.me{background:var(--acc);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .msg.typing{color:var(--mut2);font-style:italic}
+  .chips-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+  .qchip{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;transition:all .15s;background:var(--paper);color:var(--mut)}
+  .qchip:hover{border-color:var(--acc);color:var(--acc);background:rgba(184,135,58,.08)}
+  .inputbar{display:flex;gap:9px;margin-top:14px}
+  .inputbar input{flex:1;padding:12px 15px;border:1px solid var(--line);border-radius:9px;font-family:inherit;font-size:14.5px;background:var(--paper);color:var(--ink);outline:none}
+  .inputbar input:focus{border-color:var(--acc)}
+  .inputbar button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:0 22px;font-weight:600;font-size:14.5px;cursor:pointer;font-family:inherit}
+
+  #privacidad{background:var(--dark);color:#fff}
+  .priv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px;margin-top:38px}
+  @media(max-width:820px){.priv-grid{grid-template-columns:1fr}}
+  .priv-card{background:rgba(255,255,255,.04);border:1px solid var(--line-dark);border-radius:14px;padding:25px 23px}
+  .priv-card h3{color:#fff;font-size:17.5px;margin-bottom:8px}
+  .priv-card p{color:rgba(255,255,255,.65);font-size:14px}
+
+  .close{background:var(--paper2);text-align:center}
+  .close h2{font-size:clamp(26px,3.6vw,38px);max-width:20ch;margin:0 auto}
+  .close > .wrap > p{color:var(--mut);max-width:62ch;margin:20px auto 0;font-size:16.5px}
+  .cards{display:flex;gap:17px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+  .card{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:14px;padding:25px 26px;min-width:205px;max-width:265px;text-align:left}
+  .card .t{font-family:'Fraunces',Georgia,serif;font-size:24px;font-weight:600;line-height:1.2}
+  .card .p{color:var(--mut);font-size:13.5px;margin-top:8px}
+  .honest{max-width:640px;margin:34px auto 0;font-size:13px;color:var(--mut2);background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:17px 20px;text-align:left}
+  footer{background:var(--dark);color:rgba(255,255,255,.5);text-align:center;padding:36px 0;font-size:13px}
+  footer a{color:var(--acc-soft);text-decoration:none}
+
+  .fade{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+  .fade.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Assessors 2000<small>Propuesta · Oriol Forcada</small></div>
+    <div class="links">
+      <a href="#porque">El problema</a>
+      <a href="#nominas">Nóminas</a>
+      <a href="#recogida">Recogida</a>
+      <a href="#asistente">Asistente</a>
+      <a href="#privacidad">Datos</a>
+      <a href="#hablar">Hablar</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Preparado para Assessors 2000 · Julio 2026</div>
+    <h1>El trabajo que tu despacho repite <em>cada mes</em> puede hacerse solo.</h1>
+    <p class="lead">Partir el PDF de nóminas y mandarlo trabajador por trabajador. Perseguir a los clientes para que envíen las variables antes del cierre. Responder por enésima vez qué cuesta un despido. Son tres cosas que pasan en todos los despachos laborales — y las tres se pueden probar aquí mismo, en esta página.</p>
+    <div class="cta">
+      <a href="#nominas" class="btn">Probarlo ahora →</a>
+      <a href="#porque" class="btn ghost onDark">Por qué te escribo</a>
+    </div>
+    <div class="stackline">
+      <span>Encaja con lo que ya usas:</span>
+      <span class="chip">Siltra</span>
+      <span class="chip">Tu programa de nóminas</span>
+      <span class="chip">WhatsApp</span>
+      <span class="chip">Correo</span>
+      <span class="chip">Excel de control</span>
+    </div>
+  </div>
+</header>
+
+<section id="porque">
+  <div class="wrap">
+    <div class="lead-block fade">
+      <div class="eyebrow">Por qué esta página existe</div>
+      <h2>No es un mailing. Es una página hecha para Assessors 2000.</h2>
+      <p>Me llamo Oriol Forcada y automatizo procesos de negocio con IA. Estoy centrado en un solo tipo de cliente: <b>gestorías laborales pequeñas</b>, las que llevan nóminas y Seguridad Social de otras empresas. Vi que en el despacho sois nueve y que el área laboral entera la sostiene un graduado social, con toda la cartera entrando por un único correo y por WhatsApp y por eso te escribo a ti y no a una lista de mil.</p>
+      <p>Debajo hay tres cosas funcionando de verdad — no capturas de pantalla. Trastéalas. Si te parece una tontería, cierras la pestaña y no vuelves a saber de mí. Si te hace pensar «esto me quitaría un peso de encima», contéstame dos líneas.</p>
+      <div class="sig"><div class="av">OF</div><div>Oriol Forcada<br><span style="color:var(--mut2);font-size:13px">oriol.fored@gmail.com</span></div></div>
+    </div>
+
+    <div class="lead-block fade" style="margin-top:66px">
+      <div class="eyebrow">El día a día de un despacho laboral</div>
+      <h2>Tres agujeros por donde se escapan horas y margen.</h2>
+      <p>No son inventados: se repiten en todos los despachos que llevan nóminas. Cada uno tiene abajo su demo.</p>
+    </div>
+    <div class="grid3">
+      <div class="pain fade">
+        <div class="tag">Cada mes</div>
+        <h3>Repartir las nóminas una a una</h3>
+        <p>Calculada la nómina, queda lo tonto: partir el PDF que saca el programa, buscar a quién va cada página y enviarla. Por cada empresa. Todos los meses.</p>
+        <div class="quote">Y si a alguien no le llega, te enteras cuando llama — a mitad de mes.</div>
+      </div>
+      <div class="pain fade">
+        <div class="tag">Cada cierre</div>
+        <h3>Perseguir al cliente por las variables</h3>
+        <p>Horas extra, bajas, altas, un finiquito que nadie avisó. El cierre se echa encima y los datos no llegan. Se van días en insistir por teléfono y correo.</p>
+        <div class="quote">El trabajo no es calcular la nómina: es conseguir los datos para calcularla.</div>
+      </div>
+      <div class="pain fade">
+        <div class="tag">Cada semana</div>
+        <h3>Las mismas preguntas de siempre</h3>
+        <p>Cuánto cuesta un despido, qué hace falta para un alta, cuándo hay que preavisar un fin de contrato. Responder lo obvio consume el tiempo de quien más sabe.</p>
+        <div class="quote">Cada consulta repetida interrumpe trabajo que sí factura.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sol" id="nominas">
+  <div class="wrap">
+    <div class="sol-head fade">
+      <div class="sol-num">01</div>
+      <div>
+        <h2>Las nóminas, repartidas solas</h2>
+        <div class="sub">Un clic: parte el PDF que exporta tu programa de nóminas, busca a quién va cada página, protege cada archivo con la contraseña del trabajador y lo envía desde tu propio correo. Con registro de qué salió y qué falló.</div>
+        <div class="demo-note">Demo real — funciona ahora mismo</div>
+      </div>
+    </div>
+    <div class="demo-shell fade">
+      <div class="demo-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="ttl">Las nóminas, repartidas solas · Assessors 2000</span></div>
+      <div class="demo-body">
+        <div class="subtle">1 · Fichero exportado del programa de nóminas</div>
+        <div class="filecard">
+          <div style="font-size:22px">📄</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:600;font-size:14px">nominas_julio_2026.pdf</div>
+            <div style="color:var(--mut2);font-size:12.5px">12 páginas · 12 trabajadores</div>
+          </div>
+        </div>
+        <button class="btn" id="env-btn" style="margin-top:16px;font-size:14px">Partir y enviar a cada trabajador</button>
+        <div id="env-out" style="display:none;margin-top:22px">
+          <div class="subtle">2 · Envíos</div>
+          <div id="env-list" style="display:flex;flex-direction:column;gap:6px"></div>
+          <div id="env-done" style="display:none;margin-top:16px;padding:14px;border-radius:10px;background:rgba(26,156,82,.07);border:1px solid rgba(26,156,82,.25);color:var(--good);font-size:13.5px;font-weight:600">✓ 11 nóminas enviadas y protegidas con contraseña. 1 incidencia detectada y separada al momento — no te enteras un mes después.</div>
+        </div>
+      </div>
+    </div>
+    <p style="color:var(--mut2);font-size:13px;margin-top:15px">Demo con nombres de ejemplo. En real sale desde <b>tu</b> correo y con <b>tus</b> empresas, sin cambiar el programa de nóminas que ya usas.</p>
+  </div>
+</section>
+
+<section class="sol" id="recogida">
+  <div class="wrap">
+    <div class="sol-head fade">
+      <div class="sol-num">02</div>
+      <div>
+        <h2>Las variables, sin perseguir a nadie</h2>
+        <div class="sub">Cada empresa recibe su enlace, mete lo del mes y el sistema insiste solo a los que faltan. Tú ves en un panel quién ha enviado y quién no — sin abrir el correo cuarenta veces.</div>
+        <div class="demo-note">Demo interactiva</div>
+      </div>
+    </div>
+    <div class="demo-shell fade">
+      <div class="demo-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="ttl">Panel de recogida · cierre de julio</span></div>
+      <div class="demo-body">
+        <div class="panel-grid">
+          <div>
+            <div class="subtle">Estado de tus empresas</div>
+            <div class="client-row"><span class="name">Restaurant Platja SL</span><span class="status s-ok">✓ Enviado</span></div>
+            <div class="client-row"><span class="name">Reformes Castelldefels</span><span class="status s-ok">✓ Enviado</span></div>
+            <div class="client-row"><span class="name">Transports Garraf</span><span class="status s-wait" id="pending-status">⏳ Pendiente</span></div>
+            <div class="client-row"><span class="name">Clínica Dental Baix</span><span class="status s-ok">✓ Enviado</span></div>
+            <div class="client-row"><span class="name">Escola Nàutica SL</span><span class="status s-wait">⏳ Pendiente</span></div>
+            <button class="btn" id="chase-btn" style="margin-top:15px;font-size:13.5px;padding:11px 18px">Avisar a los que faltan</button>
+            <div id="chase-msg" style="display:none;margin-top:12px;font-size:13px;color:var(--good);font-weight:600">✓ Recordatorio enviado a 2 empresas. Se repite solo cada 24 h hasta que contestan.</div>
+          </div>
+          <div>
+            <div class="subtle">Lo que ve el cliente</div>
+            <div class="miniform">
+              <div style="font-weight:700;font-size:14px">Variables de julio — Transports Garraf</div>
+              <label>Horas extra este mes</label>
+              <input type="text" placeholder="Ej. 12">
+              <label>Ausencias o bajas</label>
+              <input type="text" placeholder="Ej. Ninguna">
+              <label>Altas o bajas de personal</label>
+              <input type="text" placeholder="Ej. 1 alta el día 3">
+              <button class="btn" id="submit-vars" style="width:100%;margin-top:17px;justify-content:center">Enviar variables</button>
+              <div class="formok" id="formok">✓ Recibido. Entra directo a tu flujo, sin copiar y pegar.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="color:var(--mut2);font-size:13px;margin-top:15px">Lo mismo sirve para pedir los importes de las retenciones cada trimestre y para avisar de los <b>contratos temporales que vencen</b> antes de que se pasen de plazo.</p>
+  </div>
+</section>
+
+<section class="sol" id="asistente">
+  <div class="wrap">
+    <div class="sol-head fade">
+      <div class="sol-num">03</div>
+      <div>
+        <h2>Un asistente para las dudas de siempre</h2>
+        <div class="sub">Responde al instante lo que tus clientes preguntan una y otra vez, con el criterio del despacho y a cualquier hora. Pruébalo: toca una pregunta o escribe la tuya.</div>
+        <div class="demo-note">Demo real — funciona ahora mismo</div>
+      </div>
+    </div>
+    <div class="demo-shell fade">
+      <div class="demo-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="ttl">Asistente · Assessors 2000</span></div>
+      <div class="demo-body">
+        <div class="chat" id="chat"><div class="msg bot">Hola 👋 Soy el asistente de Assessors 2000. Respondo las dudas laborales más habituales de vuestros clientes al instante. ¿Qué necesitas saber?</div></div>
+        <div class="chips-row" id="qchips"><div class="qchip" data-q="despido">¿Cuánto cuesta despedir a un trabajador?</div>
+          <div class="qchip" data-q="alta">¿Qué necesito para dar de alta a alguien?</div>
+          <div class="qchip" data-q="temporal">¿Cuándo aviso de un fin de contrato?</div>
+          <div class="qchip" data-q="variables">¿Qué son las variables de la nómina?</div>
+          <div class="qchip" data-q="baja">Un trabajador está de baja, ¿qué hago?</div></div>
+        <div class="inputbar">
+          <input id="qinput" type="text" placeholder="Escribe una duda laboral…" autocomplete="off">
+          <button id="qsend">Enviar</button>
+        </div>
+      </div>
+    </div>
+    <p style="color:var(--mut2);font-size:13px;margin-top:15px">Demo con respuestas de ejemplo. La versión real se entrena con <b>tus</b> criterios y los convenios que manejas, y puede vivir en tu web o dentro de tu correo.</p>
+  </div>
+</section>
+
+<section id="privacidad">
+  <div class="wrap">
+    <div class="lead-block fade" style="max-width:64ch">
+      <div class="eyebrow" style="color:var(--acc-soft)">Protección de datos</div>
+      <h2 style="color:#fff">Los datos de tus clientes no entran en ninguna IA.</h2>
+      <p style="color:rgba(255,255,255,.72)">Es la primera pregunta de cualquier despacho serio, y la respuesta es tranquila: la mayor parte de esto es software de toda la vida, no inteligencia artificial.</p>
+    </div>
+    <div class="priv-grid">
+      <div class="priv-card fade"><div style="font-size:21px;margin-bottom:11px">🔒</div><h3>El reparto de nóminas no usa IA</h3><p>Partir un PDF, cifrarlo y enviarlo es proceso puro. Ni un dato sale hacia ningún modelo: se queda en tus sistemas y en tu correo.</p></div>
+      <div class="priv-card fade"><div style="font-size:21px;margin-bottom:11px">🇪🇺</div><h3>La recogida solo mueve lo que el cliente escribe</h3><p>Formularios cifrados, en servidores de la UE y con contrato de encargado del tratamiento conforme al RGPD. Sin IA de por medio.</p></div>
+      <div class="priv-card fade"><div style="font-size:21px;margin-bottom:11px">💬</div><h3>El asistente responde criterio, no datos personales</h3><p>Contesta dudas generales. No ve ni necesita los datos de vuestros trabajadores. Puede incluso funcionar en local, sin salir a internet.</p></div>
+      <div class="priv-card fade"><div style="font-size:21px;margin-bottom:11px">🚫</div><h3>Nada se usa para entrenar modelos</h3><p>Ningún dato tuyo ni de tus clientes alimenta ninguna IA. Ni ahora ni nunca, y por escrito en el contrato.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="close" id="hablar">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center">Cómo seguimos</div>
+    <h2>Media hora contigo y esto deja de ser una demo.</h2>
+    <p>Lo de arriba está hecho con lo que se repite en cualquier despacho laboral. Lo que de verdad te encaja sale de <b>sentarnos media hora</b> y ver cómo trabajáis vosotros — no hay dos despachos que lo hagan igual.</p>
+    <div class="cards">
+      <div class="card fade"><div class="t">Más empresas,<br>mismo equipo</div><div class="p">El trabajo repetitivo deja de marcar cuántos clientes puedes asumir.</div></div>
+      <div class="card fade"><div class="t">Se acaban<br>los «no me llegó»</div><div class="p">Cada envío queda registrado. Sabes qué salió y qué falló el mismo día.</div></div>
+      <div class="card fade"><div class="t">El tiempo del<br>que más sabe</div><div class="p">Las dudas de siempre las cierra el asistente. Tú, a lo que factura.</div></div>
+    </div>
+    <div class="cta" style="justify-content:center;margin-top:34px;display:flex">
+      <a href="mailto:oriol.fored@gmail.com?subject=Automatizar%20el%20trabajo%20repetitivo%20en%20Assessors%202000" class="btn">Hablémoslo →</a>
+    </div>
+    <p style="color:var(--mut2);font-size:13px;margin-top:14px">O contéstame al correo con dos líneas. Si no es el momento, dímelo y no insisto.</p>
+    <div class="honest"><b>Con transparencia:</b> lo de esta página son prototipos hechos para que veas el valor, no producto terminado. Conectarlo con tu programa de nóminas y tu correo es el trabajo que se presupuesta, y se implanta por fases.</div>
+  </div>
+</section>
+
+<footer><div class="wrap">Preparado para Assessors 2000 · Automatización de procesos con IA · 2026 · <a href="mailto:oriol.fored@gmail.com">oriol.fored@gmail.com</a></div></footer>
+
+<script>
+const QA = {"despido": "Depende del tipo de despido:\n\n<b>• Improcedente:</b> 33 días de salario por año trabajado (máx. 24 mensualidades). Para contratos anteriores a feb-2012, 45 días hasta esa fecha.\n<b>• Objetivo o procedente:</b> 20 días por año (máx. 12 mensualidades).\n<b>• Disciplinario procedente:</b> sin indemnización.\n\nDime salario y antigüedad y te doy la cifra exacta.", "alta": "Para tramitar el alta hacen falta:\n\n<b>1.</b> DNI/NIE y número de la Seguridad Social\n<b>2.</b> Tipo de contrato y grupo de cotización\n<b>3.</b> Salario y jornada\n<b>4.</b> Fecha de inicio\n<b>5.</b> Convenio aplicable\n\nEl alta se comunica <b>antes</b> de que empiece a trabajar. Pásame los datos y queda lista.", "temporal": "El preaviso de fin de contrato temporal:\n\n<b>• Contratos de menos de 1 año:</b> no hay preaviso obligatorio, pero conviene avisar igual.\n<b>• Contratos de 1 año o más:</b> <b>15 días</b> de preaviso. Si no se avisa, se paga el equivalente en salario.\n\nAl finalizar corresponde la indemnización de <b>12 días por año</b> trabajado.", "variables": "Es todo lo que cambia de un mes a otro y hay que saber antes de calcular:\n\n<b>•</b> Horas extra o complementarias\n<b>•</b> Ausencias, bajas médicas y sus fechas\n<b>•</b> Altas y bajas de personal del mes\n<b>•</b> Comisiones, incentivos, dietas\n<b>•</b> Anticipos y embargos\n\nSi llegan a tiempo, el cierre sale en horas en vez de en días.", "baja": "Los pasos, por orden:\n\n<b>1.</b> El trabajador te entrega el parte de baja (tiene 3 días).\n<b>2.</b> La empresa lo comunica por el sistema RED en <b>3 días hábiles</b>.\n<b>3.</b> Los partes de confirmación llegan según la duración prevista.\n<b>4.</b> En contingencia común, del día 4 al 15 paga la empresa; a partir del 16, la Seguridad Social.\n\nPásame el parte y me encargo del trámite."};
+const FALLBACK = "Esa es justo del tipo que el asistente real respondería con <b>vuestro</b> criterio. Esta demo lleva cinco respuestas de ejemplo cargadas — prueba una de las de arriba para ver el formato.";
+const TRABAJADORES = [{n:"Sergi Bonet", m:"sergi.bonet@restaurantplatja.cat", s:"Enviada", err:false}, {n:"Lorena Vives", m:"lorena.vives@restaurantplatja.cat", s:"Enviada", err:false}, {n:"Adrián Costa", m:"adrian.costa@restaurantplatja.cat", s:"Enviada", err:false}, {n:"Paula Mir", m:"paula.mir@restaurantplatja.cat", s:"Enviada", err:false}, {n:"Hugo Serra", m:"hugo.serra@restaurantplatja.cat", s:"Enviada", err:false}, {n:"Aina Rovira", m:"—", s:"Sin correo — revisar", err:true}];
+
+// -- demo 1: reparto de nóminas
+const envBtn = document.getElementById('env-btn');
+envBtn.addEventListener('click', () => {
+  const out = document.getElementById('env-out');
+  const list = document.getElementById('env-list');
+  const done = document.getElementById('env-done');
+  envBtn.disabled = true; envBtn.style.opacity = '.5';
+  out.style.display = 'block'; list.innerHTML = ''; done.style.display = 'none';
+  TRABAJADORES.forEach((t, i) => {
+    setTimeout(() => {
+      const row = document.createElement('div');
+      row.className = 'env-row' + (t.err ? ' err' : '');
+      row.innerHTML = '<span>' + (t.err ? '⚠️' : '✉️') + '</span>' +
+                      '<span class="nm">' + t.n + ' · ' + t.m + '</span>' +
+                      '<span class="st">' + t.s + '</span>';
+      list.appendChild(row);
+      requestAnimationFrame(() => row.classList.add('in'));
+      if (i === TRABAJADORES.length - 1) {
+        setTimeout(() => {
+          done.style.display = 'block';
+          envBtn.disabled = false; envBtn.style.opacity = '1';
+        }, 420);
+      }
+    }, i * 240);
+  });
+});
+
+// -- demo 2: recogida de variables
+document.getElementById('chase-btn').addEventListener('click', e => {
+  document.getElementById('chase-msg').style.display = 'block';
+  document.querySelectorAll('.s-wait').forEach(el => {
+    el.textContent = '📨 ' + "Avisado";
+    el.style.color = 'var(--acc)';
+  });
+  e.target.disabled = true; e.target.style.opacity = '.5';
+});
+document.getElementById('submit-vars').addEventListener('click', e => {
+  document.getElementById('formok').style.display = 'block';
+  const st = document.getElementById('pending-status');
+  if (st) { st.textContent = '✓ ' + "Enviado"; st.className = 'status s-ok'; st.style.color = ''; }
+  e.target.disabled = true; e.target.style.opacity = '.5';
+});
+
+// -- demo 3: asistente
+const chat = document.getElementById('chat');
+function push(txt, who) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + who;
+  d.innerHTML = txt;
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+  return d;
+}
+function answer(key, label) {
+  push(label, 'me');
+  const typing = push('…', 'bot');
+  typing.classList.add('typing');
+  setTimeout(() => {
+    typing.remove();
+    push(QA[key] || FALLBACK, 'bot');
+  }, 620);
+}
+document.querySelectorAll('.qchip').forEach(c => {
+  c.addEventListener('click', () => answer(c.dataset.q, c.textContent));
+});
+function ask() {
+  const inp = document.getElementById('qinput');
+  const v = inp.value.trim();
+  if (!v) return;
+  inp.value = '';
+  const t = v.toLowerCase();
+  let key = null;
+  if (/despid|acomiada|indemniz|finiquit/.test(t)) key = 'despido';
+  else if (/alta|contrat(a|o|e)|fitxa|ficha/.test(t)) key = 'alta';
+  else if (/temporal|fin de contrato|fi de contracte|preavis|preaviso|vencim/.test(t)) key = 'temporal';
+  else if (/variable|hora extra|hores extra/.test(t)) key = 'variables';
+  else if (/baja|baixa|it |enferm|malalt/.test(t)) key = 'baja';
+  answer(key, v);
+}
+document.getElementById('qsend').addEventListener('click', ask);
+document.getElementById('qinput').addEventListener('keydown', e => { if (e.key === 'Enter') ask(); });
+
+// -- aparición al hacer scroll
+const io = new IntersectionObserver(es => {
+  es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+}, {threshold: .12});
+document.querySelectorAll('.fade').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
